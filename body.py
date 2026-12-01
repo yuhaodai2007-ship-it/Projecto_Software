@@ -1,3 +1,4 @@
+import time
 import txt
 import base_dados
 import caso1 as dados
@@ -11,8 +12,8 @@ def main ():
             case 1: #introducción de los dados
                 dados.leer()
                 dados.mostra()
-                correcion = input("es correcto? (1 si quieres cambiar dados 0 si no)")
-                if correcion == 1:
+                correcion = bool(input("es correcto? [1 quieres cambiar dados /no 0]"))
+                if correcion == True:
                     dados.correcion()
                 dados.guardar()
                 dados.mostrar()
@@ -20,8 +21,11 @@ def main ():
                 tiempo.optimizar_tiempo()
                 tiempo.mostrar_tiempo()
             case 3: #optimizacion minimo de energia
-                tiempo.optimizar_energia()
-                tiempo.mostrar_energia()
+                energia.optimizar_energia(dados.lista_maquina)
+                mostrar = bool(input("quiere mostrar toda las maquinas? [1 quieres mostra /no 0]"))
+                if mostrar == True:
+                    energia.mostrar_energia()
+                energia.mostrar_energia_minima()
             case 4: #salir   
                 for i in range(101):
                     print(f"\r--Cerrando-- {i}%", end="", flush=True)
@@ -29,4 +33,4 @@ def main ():
                 print("\nPrograma finalizado.")
             case _: #Error opcion
                 print ("Error, opcion no valida\n")
-                print("torna a introduir\n")               
+                print("vuelve a introduir\n")               
