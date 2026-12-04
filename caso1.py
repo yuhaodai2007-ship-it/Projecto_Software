@@ -16,4 +16,19 @@ def dados.leer():
 
 #supondremos que el archivo ya esta abierto y se llama "datos_archivo"
 def dados.guardar(x):
-    
+
+with open("lista_contenido.txt", "w", encoding="utf-8") as archivo:
+    for item in contenido:
+        archivo.write(item + "\n")
+
+
+def dados.mostrar():
+contenido
+# 1. Guardar la variable en el archivo
+    with open("salida.txt", "w", encoding="utf-8") as archivo:
+        archivo.write(contenido)
+
+# 2. Leer todo el archivo y sacarlo por pantalla
+    with open("salida.txt", "r", encoding="utf-8") as archivo:
+        contenido_total = archivo.read()
+        print(contenido_total)
