@@ -4,10 +4,31 @@ import base_dados
 import caso1 as dados
 import caso2 as tiempo
 import caso3 as energia
+import sys
+sys.stdout.reconfigure(encoding='utf-8')
 def main ():
-    opcion = 1
+    print("Iniciando programa\n")
+    print("------------------------------")
+    print("========================================================")
+    print("      ¡BIENVENIDO AL SISTEMA DE GESTIÓN Y OPTIMIZACIÓN! ")
+    print("========================================================")
+    print("Este programa permite gestionar los datos de las máquinas")
+    print("y optimizar los procesos según el tiempo o el consumo")
+    print("mínimo de energía.")
+    print("--------------------------------------------------------")
+    print("\n==================== MENÚ PRINCIPAL ====================")
+    opcion = 0
     while opcion != 4:
-        opcion = input("introdueix un numero")
+        print("1. Introducción de los datos")
+        print("2. Optimización en función del tiempo")
+        print("3. Optimización mínimo de energía")
+        print("4. Salir")
+        print("========================================================")
+        try:
+            opcion = int(input("pulsa 1-4 para selaccionar un opción"))
+        except ValueError:
+            print("Error valiable, vuelve a introducir")
+            continue
         match opcion:
             case 1: #introducción de los dados
                 dados.leer()
