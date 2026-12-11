@@ -1,6 +1,8 @@
 import time
 import txt
 import base_dados
+import sys
+sys.stdout.reconfigure(encoding='utf-8')
 import caso1 as dados
 import caso2 as tiempo
 import caso3 as energia
@@ -8,9 +10,22 @@ import caso3 as energia
 #Abrir o crear archivo de las maquinas
 
 #main
+
+
 def main ():
     opcion = 1
+    print("1. Introducción de los datos")
+    print("2. Optimización en función del tiempo")
+    print("3. Optimización mínimo de energía")
+    print("4. Salir")
+    print("========================================================")
+    
     while opcion != 4:
+        try:
+            opcion = int(input("pulsa 1-4 para selaccionar un opción"))
+        except ValueError:
+            print("Error valiable, vuelve a introducir")
+            continue
         opcion = input("introdueix un numero")
         match opcion:
             case 1: #introducción de los dados
@@ -19,7 +34,7 @@ def main ():
                 correcion=1
                 while correcion!=0:
                     correcion = bool(input("es correcto? [1 quieres cambiar dados /no 0]"))
-                 if correcion == True:
+                if correcion == True:
                     dados.correcion()
                     dados.guardar()
                     dados.mostrar()
