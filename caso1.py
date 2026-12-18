@@ -13,8 +13,8 @@ def leer():
         print("Error: No se encontró el archivo. Revisa el nombre o la ruta.")
 
 
-#supondremos que el archivo ya esta abierto y se llama "datos_archivo"
-def guardar(x):
+
+def guardar():
 
     with open("lista_contenido.txt", "w", encoding="utf-8") as archivo:
         for item in contenido:
