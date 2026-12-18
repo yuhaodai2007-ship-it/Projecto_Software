@@ -1,9 +1,9 @@
 from base_dados import Maquina
-
+contenido = ""
 def leer():
     # Pedir la ruta o nombre del archivo al usuario
     ruta_archivo = input("Introduce el nombre o la ruta del archivo (ej. datos.txt): ")
-    global contenido
+  
     # Abrir y leer el archivo
     try:
         with open(ruta_archivo, "r", encoding="utf-8") as archivo:
@@ -31,3 +31,5 @@ def mostrar():
     with open("salida.txt", "r", encoding="utf-8") as archivo:
         contenido_total = archivo.read()
         print(contenido_total)
+        
+def correcion():
