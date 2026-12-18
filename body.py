@@ -1,61 +1,53 @@
 import time
+import txt
+import base_dados
 import sys
 sys.stdout.reconfigure(encoding='utf-8')
 import caso1 as dados
 import caso2 as tiempo
 import caso3 as energia
 
-# Abrir o crear archivo de las maquinas
+#Abrir o crear archivo de las maquinas
 
-# main
+#main
 
 
-def main():
-    opcion = 0
-
+def main ():
+    opcion = 1
+    print("1. Introducción de los datos")
+    print("2. Optimización en función del tiempo")
+    print("3. Optimización mínimo de energía")
+    print("4. Salir")
+    print("========================================================")
+    
     while opcion != 4:
-        print("\n========================================================")
-        print("1. Introducción de los datos")
-        print("2. Optimización en función del tiempo")
-        print("3. Optimización mínimo de energía")
-        print("4. Salir")
-        print("========================================================")
-
         try:
-            opcion = int(input("Pulsa 1-4 para seleccionar una opción: "))
+            opcion = int(input("pulsa 1-4 para selaccionar un opción"))
         except ValueError:
-            print("Error variable, vuelve a introducir")
+            print("Error valiable, vuelve a introducir")
             continue
-
+        opcion = input("introdueix un numero")
         match opcion:
-            case 1:  # introducción de los datos
+            case 1: #introducción de los dados
                 dados.leer()
-                dados.mostrar()
-                while True:
-                    correcion = input("¿Quieres cambiar algún dato? [1 sí / 0 no]: ").strip()
-                    if correcion == "1":
+                dados.mostra()
+                correcion=1
+                while correcion!=0:
+                    correcion = bool(input("es correcto? [1 quieres cambiar dados /no 0]"))
+                    if correcion == True:
                         dados.correcion()
                         dados.guardar()
                         dados.mostrar()
-                    elif correcion == "0":
-                        break
-                    else:
-                        print("Opción no válida. Introduce 1 o 0.")
-            case 2:  # optimización en función del tiempo
-                tiempo.optimizar_tiempo(dados.lista_maquina)
-            case 3:  # optimización mínimo de energía
-                if energia.optimizar_energia(dados.lista_maquina):
-                    while True:
-                        mostrar = input("¿Quiere mostrar todas las máquinas? [1 sí / 0 no]: ").strip()
-                        if mostrar == "1":
-                            energia.mostrar_energia()
-                            break
-                        elif mostrar == "0":
-                            break
-                        else:
-                            print("Opción no válida. Introduce 1 o 0.")
-                    energia.mostrar_energia_minima()
-            case 4:  # salir
+            case 2: #optimizacion en función del tiempo
+                tiempo.optimizar_tiempo()
+                tiempo.mostrar_tiempo()
+            case 3: #optimizacion minimo de energia
+                energia.optimizar_energia(dados.lista_maquina)
+                mostrar = bool(input("quiere mostrar toda las maquinas? [1 quieres mostra /no 0]"))
+                if mostrar == True:
+                    energia.mostrar_energia()
+                energia.mostrar_energia_minima()
+            case 4: #salir   
                 for i in range(101):
                     print(f"\r--Cerrando-- {i}%", end="", flush=True)
                     time.sleep(0.02)  # Controla la velocidad (0.02s * 100 = 2 segundos)
@@ -63,5 +55,3 @@ def main():
             case _: #Error opcion
                 print ("Error, opcion no valida\n")
                 print("vuelve a introduir\n")               
-            
-main()
