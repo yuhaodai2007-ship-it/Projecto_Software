@@ -1,4 +1,5 @@
 from base_dados import Maquina
+from pathlib import Path
 contenido = ""
 def leer():
     # Pedir la ruta o nombre del archivo al usuario
