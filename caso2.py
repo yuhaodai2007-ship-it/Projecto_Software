@@ -3,7 +3,8 @@ from base_dados import Maquina
 
 
 # Calcula el tiempo total que necesita una maquina para realizar una cantidad determinada de trabajo.
-def calcular_tiempo(maquina, cantidad):
+def calcular_tiempo(maquina: Maquina, cantidad):
+
 
     tiempo_arranque = maquina.tiempo.arranque
     tiempo_maximo = maquina.tiempo.maximo
@@ -16,7 +17,7 @@ def calcular_tiempo(maquina, cantidad):
 
 
 # Calcula el tiempo necesario para cada maquina y guarda los resultados en una lista.
-def calcular_tiempos(lista_maquina, cantidad):
+def calcular_tiempos(lista_maquina:list[Maquina], cantidad):
 
     tiempos = []
     for maquina in lista_maquina:
@@ -73,8 +74,12 @@ def optimizar_tiempo(lista_maquina):
         print("Error: no hay maquinas registradas.")
         return
 
-    cantidad = float(input("Introduce la cantidad de trabajo: "))
-    limite = float(input("Introduce el tiempo maximo disponible (horas): "))
+    try:
+        cantidad = float(input("Introduce la cantidad de trabajo: "))
+        limite = float(input("Introduce el tiempo maximo disponible (horas): "))
+    except ValueError:
+        print("Error: introduce valores numéricos válidos.")
+        return
 
     if cantidad <= 0 or limite <= 0:
         print("Error: los valores deben ser positivos.")
