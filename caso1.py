@@ -518,6 +518,3 @@ def editar():
             case _:
                 print("Opción no válida. Introduce un número del 0 al 11.")
 
-
-# Alias para mantener compatibilidad con dados.correcion() en body.py
-correcion = editar

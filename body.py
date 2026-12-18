@@ -1,5 +1,4 @@
 import time
-import txt
 import base_dados
 import sys
 sys.stdout.reconfigure(encoding='utf-8')
@@ -8,6 +7,8 @@ import caso2 as tiempo
 import caso3 as energia
 
 from pathlib import Path
+from openpyxl import Workbook, load_workbook
+from openpyxl.utils import column_index_from_string
 #Abrir o crear archivo de las maquinas
 
 #main
@@ -23,31 +24,38 @@ def main ():
     
     while opcion != 4:
         try:
-            opcion = int(input("pulsa 1-4 para selaccionar un opción"))
+            opcion = int(input("pulsa 1-4 para selaccionar un opción\n"))
         except ValueError:
-            print("Error valiable, vuelve a introducir")
+            print("Error valiable, vuelve a introducir\n")
             continue
-        opcion = input("introdueix un numero")
         match opcion:
             case 1: #introducción de los dados
                 dados.leer()
-                dados.mostra()
-                correcion=1
-                while correcion!=0:
-                    correcion = bool(input("es correcto? [1 quieres cambiar dados /no 0]"))
-                    if correcion == True:
-                        dados.correcion()
+                dados.mostrar()
+                while True:
+                    correcion = int(input("es correcto? [1 quieres cambiar dados /no 0]\n"))
+                    if correcion == 1:
+                        dados.editar()
                         dados.guardar()
                         dados.mostrar()
+                    elif correcion == 0:
+                        break
+                    else:
+                        print("error, veulve a introduicir dados")
             case 2: #optimizacion en función del tiempo
-                tiempo.optimizar_tiempo()
-                tiempo.mostrar_tiempo()
+                tiempo.optimizar_tiempo(dados.lista_maquina)
             case 3: #optimizacion minimo de energia
                 energia.optimizar_energia(dados.lista_maquina)
-                mostrar = bool(input("quiere mostrar toda las maquinas? [1 quieres mostra /no 0]"))
-                if mostrar == True:
+                mostrar = int(input("quiere mostrar toda las maquinas? [1 quieres mostra /no 0]"))
+                if mostrar == 1:
                     energia.mostrar_energia()
-                energia.mostrar_energia_minima()
+                    energia.mostrar_energia_minima()
+                    break
+                elif mostrar == 0:
+                    energia.mostrar_energia_minima()
+                    break
+                else:
+                    break
             case 4: #salir   
                 for i in range(101):
                     print(f"\r--Cerrando-- {i}%", end="", flush=True)
