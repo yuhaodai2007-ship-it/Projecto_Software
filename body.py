@@ -9,7 +9,6 @@ import caso3 as energia
 
 # main
 
-
 def main():
     opcion = 0
 
@@ -63,3 +62,4 @@ def main():
             case _: #Error opcion
                 print ("Error, opcion no valida\n")
                 print("vuelve a introduir\n")               
+main()

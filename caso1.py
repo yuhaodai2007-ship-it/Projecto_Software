@@ -3,13 +3,12 @@ from base_dados import Maquina
 def leer():
     # Pedir la ruta o nombre del archivo al usuario
     ruta_archivo = input("Introduce el nombre o la ruta del archivo (ej. datos.txt): ")
-
+    global contenido
     # Abrir y leer el archivo
     try:
         with open(ruta_archivo, "r", encoding="utf-8") as archivo:
             contenido = archivo.read()
             guardar(contenido)
-
     except FileNotFoundError:
         print("Error: No se encontró el archivo. Revisa el nombre o la ruta.")
 

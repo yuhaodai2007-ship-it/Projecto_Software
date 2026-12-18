@@ -25,9 +25,10 @@ def optimizar_energia(lista_maquina: list[Maquina]) -> bool:
         e_arranque = e.potencia.arranque * e.tiempo.arranque
         e_maxima = e.potencia.maxima * e.tiempo.maximo
         e_acabado = e.potencia.acabado * e.tiempo.acabado
-        e_media = (e.potencia.media * e.tiempo.medio) * cantidad
-        energia_total = (e_arranque + e_acabado + e_maxima + e_media) * e.coeficiente
-        energias.append((e, energia_total))
+        e_media = e.potencia.media * e.tiempo.medio
+        energia_util = (e_arranque + e_acabado + e_maxima + e_media) * e.coeficiente
+        trabajo_total = energia_util*cantidad
+        energias.append((e, trabajo_total))
     energias.sort(key=lambda x: x[1])
     return True
 
