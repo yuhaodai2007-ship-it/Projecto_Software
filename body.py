@@ -7,6 +7,7 @@ import caso1 as dados
 import caso2 as tiempo
 import caso3 as energia
 
+from pathlib import Path
 #Abrir o crear archivo de las maquinas
 
 #main
@@ -55,3 +56,5 @@ def main ():
             case _: #Error opcion
                 print ("Error, opcion no valida\n")
                 print("vuelve a introduir\n")               
+
+main()
